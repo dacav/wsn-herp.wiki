@@ -14,7 +14,9 @@ be leant on _HERP_ without changing anything but the wirings.
 Sections
 ========
 
-  - [Overview and main concepts][1]
+  - [Overview and main concepts][overview]
+  - [Source Code][src]
+  
+[overview]: ./wiki/overview
+[src]: ./wiki/source%20code
 
-
-[1]: ./wiki/overview
