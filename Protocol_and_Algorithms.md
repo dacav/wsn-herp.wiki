@@ -66,7 +66,7 @@ nutshell the network is flooded with `PATH_EXPLORE` messages from the
 source, while `PATH_BUILD` messages are back-propagated from the
 destination to the source.
 
-[opid]: ./wiki/Operation_Identifiers
+[opid]: ./Operation_Identifiers
 
 The whole message
 -----------------
@@ -90,7 +90,7 @@ Finally, the `user_payload` field is used as container for the actual
 payload for the `USER_DATA` messages. It makes sense only when
 `header.op.type == USER_DATA`.
 
-[issues]: ./wiki/Known_issues
+[issues]: ./Known_issues
 
 The algorithm
 =============
