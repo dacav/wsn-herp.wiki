@@ -1,4 +1,5 @@
 - Operation table
     - fetch by internal opid
     - fetch by external opid
+    - allow an operation to carry a context
 - send triggers explore, different ids

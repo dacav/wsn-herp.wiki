@@ -1,5 +1,5 @@
-he Protocol
-============================
+The Protocol
+============
 
 The protocol is pretty simple: all messages are structured according to a
 data type named `herp_msg_t`, which is placed as payload for a `message_t`
@@ -38,7 +38,7 @@ Information in header
 ---------------------
 
 The `message_t` data type already has a sender/receiver information which
-is dedicated to single-hop transmissions. The **`from`** and **`to`**
+is dedicated to single-hop transmissions. The `from` and `to`
 fields in the header are instead dedicated to the multi-hop transmission:
 the `from` field contains the node-id of the original sender, the `to`
 field contains the node-id of the final destination of the message.
@@ -95,5 +95,119 @@ payload for the `USER_DATA` messages. It makes sense only when
 The algorithm
 =============
 
+The protocol is described in the [Overview][over], which is taken for
+granted. This section contains some details on how the algorithm behind
+the protocol works.
+
+[over]: ./Overview
+
+Send operations
+---------------
+
+The **send** operation is triggered by the upper layers through the
+`AMSend.send()` command: the *HERP* components emulate the default
+transmission system of *TinyOS*.
+
+As any other operation, the transmission is associated with an **opid**,
+with a corresponding *context structure*: as the payload can be sent
+immediately, the data about the message to be sent are stored in it.
+
+At this point the Routing Table is queried for the target node, with
+[three possible outcomes][rtab]:
+
+  - If the route is **fresh** the transmission is achieved directly;
+
+  - In any other case (inexistent or **seasoned** route):
+
+    + A new **explore** operation is triggered;
+
+    + The **opid** is subscribed to the delivery queue of the Routing
+      Table for the target address.
+
+The **explore** operation may fail or succeed, so eventually one of the
+following will happen:
+
+  - A new route to the target node will be inserted in the Routing Table;
+
+  - The Routing Table will be notified on the fact that the **explore**
+    operation is failed.
+
+In both cases the **send** operation is woken up by a **delivery** from the
+Routing Table.
+
+[rtab]: ./Routing-Tables
+
+Explore operations
+------------------
+
+There can be many cases associated with an **explore** operation:
+
+ 1. The operation may be triggered by a local **send** operation;
+
+ 2. The operation may be triggered by another node *A* trying to reach the
+    local node;
+
+ 3. As in *2*, but the local node is not target of the transmission;
+
+For an **explore** operation there can be three relevant events
+(corresponding to three *TinyOS* events):
+
+  - The arrival of a `PATH_EXPLORE` message;
+
+  - The arrival of a `PATH_BUILD` message;
+
+  - The expiring of the timer associated with the operation.
+
+Independently on the cases, getting a `PATH_BUILD` message allows the
+insertion of a new route in the Routing Table, and the termination of the
+operation, while the expiration of the timer makes the operation fail.
+
+The reception of a `PATH_EXPLORE` message, instead, entails different
+behaviors depending on the case.
+
+### Case 1:
+
+As this is a local **send** operation, the current node is the one that
+required the operation, thus `PATH_EXPLORE` messages matching the
+operation are just ignored.
+
+### Case 2:
+
+As the local node is the target of the transmission, the algorithm sends
+back a `PATH_BUILD` message to the previous hop. The **opid** is assigned,
+but the operation is terminated immediately.
+
+This could and usually happens multiple times for each recipient of a
+message: once for each possible path from the source to the destination.
+
+### Case 3:
+
+In this case, the very first `PATH_EXPLORE` message received for a certain
+transmission is the trigger for the allocation of a new **opid**, with the
+related context information.
+
+The information about the transmission (source node, destination node and
+source **opid**) is stored in the context, along with the address of the
+previous node in the *path construction* propagation and the number of
+hops of propagation.
+
+After this, the node propagates a new `PATH_EXPLORE` having the same
+characteristics as the received one, but an incremented hop-count.
+
+Many other `PATH_EXPLORE` messages can be received because of propagation
+by broadcast and because of multiple paths from the source to the local
+node.
+
+  - Messages having an hop-count greater then or equal to the stored one
+    are simply ignored (this allows to avoid loops);
+
+  - Messages having an hop-count smaller than the stored one cause the
+    replacement of the back-path, and a re-propagation of another
+    (updated) `PATH_EXPLORE` message.
+
+Propagation of `PATH_EXPLORE`
+-----------------------------
+
 Timers
 ------
+
