@@ -7,11 +7,10 @@ mapping from node addresses to a set of routes. Each set has a fixed size
 the number of hops required to reach the destination.
 
 As the topology of a WSN changes in time, a route could be no longer valid
-after a while. That's why routes are equipped with a *freshness* flag.
+after a while. That's why routes are equipped with a *freshness* flag. See
+[Routing Tables][rtab] for further details.
 
-  - New routes are marked as **fresh**;
-  - After a time `T_season` they become **seasoned**;
-  - After a time `T_dead` they are removed from the  Routing Table
+[rtab]: Routing-Tables
 
 Operation Ids
 =============
