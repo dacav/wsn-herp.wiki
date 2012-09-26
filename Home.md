@@ -15,8 +15,10 @@ Sections
 ========
 
   - [Overview and main concepts][overview]
+  - [Finding Paths][paths]
   - [Source Code][src]
 
 [overview]: ./wiki/Overview
 [src]: ./wiki/Source_code
+[paths]: wiki/Finding_paths
 
