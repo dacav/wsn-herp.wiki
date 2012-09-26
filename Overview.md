@@ -77,13 +77,13 @@ kind of messages:
   3. Messages with `op.type == USER_DATA` carry the user payload along
      a built route.
 
-Message propagation is explained in detail [elsewhere][paths]. In a
+Message propagation is explained in detail [elsewhere][prot]. In a
 nutshell the network is flooded with `PATH_EXPLORE` messages from the
 source, while `PATH_BUILD` messages are back-propagated from the
 destination to the source.
 
-[opid]: wiki/Operation_identifiers
-[paths]: wiki/Finding_paths
+[opid]: wiki/Operation_Identifiers
+[prot]: wiki/Protocol
 
 The whole message
 -----------------
@@ -101,7 +101,7 @@ The `path` part is used when `header.op.type == PATH_EXPLORE` or
 
   - The `path.hop_count` field contains a counter which increments at
     each and every forwarding of the packet. It's usage is explained
-    [elsewhere][paths].
+    [elsewhere][prot].
 
 Finally, the `user_payload` field is used as container for the actual
 payload for the `USER_DATA` messages. It makes sense only when

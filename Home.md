@@ -14,11 +14,13 @@ be leant on _HERP_ without changing anything but the wirings.
 Sections
 ========
 
-  - [Overview and main concepts][overview]
-  - [Finding Paths][paths]
-  - [Source Code][src]
+  - [Overview and main concepts][overview];
+  - [The Protocol and the Algorithms][prot];
+  - [Source Code][src];
+  - [Known issues][issues].
 
 [overview]: ./wiki/Overview
 [src]: ./wiki/Source_code
-[paths]: wiki/Finding_paths
+[prot]: ./wiki/Protocol
+[issues]: ./wiki/Known_issues
 
