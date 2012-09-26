@@ -59,22 +59,22 @@ fields in the header are instead dedicated to the multi-hop transmission:
 the `from` field contains the node-id of the original sender, the `to`
 field contains the node-id of the final destination of the message.
 
-The **`op.id`** field corresponds with an [operation identifier][opid]
+The `op.id` field corresponds with an [operation identifier][opid]
 which, combined with the `from` field, constitutes a network-wise unique
 identifier for the running transmission.
 
-The **`op.type`** field determines the type of message. There can be three
+The `op.type` field determines the type of message. There can be three
 kind of messages:
 
-  1. Messages with **`op.type == PATH_EXPLORE`**, `from == S` and `to == D`
+  1. Messages with `op.type == PATH_EXPLORE`, `from == S` and `to == D`
      are originally sent when a source node `S` is searching for a
      destination node `D`.
 
   2. When the node `D` receives from a node `A` a message having
      `op.type == PATH_EXPLORE` and `to == D`, it sends back a message
-     having **`op.type == PATH_BUILD`**.
+     having `op.type == PATH_BUILD`.
 
-  3. Messages with **`op.type == USER_DATA`** carry the user payload along
+  3. Messages with `op.type == USER_DATA` carry the user payload along
      a built route.
 
 Message propagation is explained in detail [elsewhere][paths]. In a
@@ -91,19 +91,19 @@ The whole message
 Besides the header, a `herp_msg_t` data type also contains a `data` field,
 which is a union.
 
-The **`path`** part is used when `header.op.type == PATH_EXPLORE` or
+The `path` part is used when `header.op.type == PATH_EXPLORE` or
 `header.op.type == PATH_BUILD`:
 
-  - **`path.prev`** always contains the id of the node who sent the
+  - `path.prev` always contains the id of the node who sent the
     message (this is redundant, as this information is provided also by
     the `message_t` system — a [design error][issues], but it can be
     removed easily);
 
-  - The **path.hop_count** field contains a counter which increments at
+  - The `path.hop_count` field contains a counter which increments at
     each and every forwarding of the packet. It's usage is explained
     [elsewhere][paths].
 
-Finally, the **`user_payload`** field is used as container for the actual
+Finally, the `user_payload` field is used as container for the actual
 payload for the `USER_DATA` messages. It makes sense only when
 `header.op.type == USER_DATA`.
 
