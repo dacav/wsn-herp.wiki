@@ -17,15 +17,17 @@ structures and operations:
     deallocated, so it's possible (though parsing and data crunching) to
     understand if there are leaks in operation id assignment.
 
+  - [Protocol][prot] behavior (file `prot.log`)
+    Simply shows all the messages passing between nodes (sniffer-like).
+
   - [Routing Tables][rtab] management (file `rtab.log`): 
     This log shows table allocation/deallocation and insertion of entries.
     If appropriately handled it can:
+
     * Show how the routing tree is traversed by messages;
+
     * Help in spotting issues in routing tables (first of all: space
       leaking)
-
-  - [Protocol][prot] behavior (file `prot.log`)
-    Simply shows all the messages passing between nodes (sniffer-like).
 
 [opid]: ./wiki/Operation_Identifiers
 [rtab]: ./wiki/Routing_Tables
