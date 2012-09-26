@@ -155,12 +155,14 @@ For an **explore** operation there can be three relevant events:
 
   - The arrival of a `PATH_BUILD` message;
 
-  - The expiring of the timer associated with the operation.
+  - The expiring of the [timer][timer] associated with the operation.
 
 Independently on the cases, getting a `PATH_BUILD` message allows the
 insertion of a new route in the Routing Table, and the termination of the
 operation. In the same way, expiration of the timer makes the operation
 fail.
+
+[timer]: ./Timers
 
 By contrast, the reception of a `PATH_EXPLORE` message entails different
 behaviors depending on the case.
@@ -189,7 +191,8 @@ source **opid**) is stored in the context, along with the address of the
 previous node in the *path construction* propagation and the number of
 hops of propagation.
 
-After this, the node propagates a new `PATH_EXPLORE` having the same
+After this, unless the local node has a **fresh** route to the
+destination, it propagates a new `PATH_EXPLORE` having the same
 characteristics as the received one, but an incremented hop-count.
 
 Subsequent `PATH_EXPLORE` messages can be received because of propagation
@@ -206,6 +209,14 @@ node.
 Propagation of `PATH_EXPLORE` messages
 --------------------------------------
 
-Timers
-------
+The aim of an **explore** operation is building backward a path from the
+source to the destination. As mentioned, if the node doesn't have a
+**fresh** route, it propagates `PATH_EXPLORE` messages to its neighbors.
 
+This case, however, has two possible facets: the Routing Table could yield
+no route or a **seasoned** route.
+
+In the first case the propagated `PATH_EXPLORE` message is sent broadcast:
+this operation is conventionally called **Reach**; In the second case it's
+sent unicast to the first-hop of the known but **seasoned** route: this
+operation is conventionally known as **Verify**.
