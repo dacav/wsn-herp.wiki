@@ -17,6 +17,6 @@ Sections
   - [Overview and main concepts][overview]
   - [Source Code][src]
 
-[overview]: ./wiki/overview
+[overview]: ./wiki/Overview
 [src]: ./wiki/Source_code
 
