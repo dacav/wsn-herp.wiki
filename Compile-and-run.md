@@ -25,9 +25,9 @@ structures and operations:
     * Help in spotting issues in routing tables (first of all: space
       leaking)
 
-[opid]: ./Operation_Identifiers
-[rtab]: ./Routing_Tables
-[prot]: ./Protocol_and_Algorithms
+[opid]: ./Operation-Identifiers
+[rtab]: ./Routing-Tables
+[prot]: ./Protocol-and-Algorithms
 
 Assertion
 ---------

@@ -38,7 +38,7 @@ the path descovery and the ones needed for the transmission of the actual
 payload, are characterized by the **opid** and the **node id** of the
 original sender.
 
-[prot]: ./Protocol_and_Algorithms
+[prot]: ./Protocol-and-Algorithms
 
 Behind the protocol
 ===================

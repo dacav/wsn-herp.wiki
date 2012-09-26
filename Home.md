@@ -21,7 +21,7 @@ Sections
   - [Known issues][issues].
 
 [overview]: ./wiki/Overview
-[src]: ./wiki/Source_code
-[prot]: ./wiki/Protocol_and_Algorithms
-[issues]: ./wiki/Known_issues
-[run]: ./wiki/Compile_and_Run
+[src]: ./wiki/Source-code
+[prot]: ./wiki/Protocol-and-Algorithms
+[issues]: ./wiki/Known-issues
+[run]: ./wiki/Compile-and-Run
