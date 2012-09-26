@@ -21,6 +21,6 @@ Sections
 
 [overview]: ./wiki/Overview
 [src]: ./wiki/Source_code
-[prot]: ./wiki/Protocol
+[prot]: ./wiki/Protocol_and_Algorithms
 [issues]: ./wiki/Known_issues
 

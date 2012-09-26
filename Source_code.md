@@ -27,9 +27,9 @@ structures and operations:
   - [Protocol][prot] behavior (file `prot.log`)
     Simply shows all the messages passing between nodes (sniffer-like).
 
-[opid]: wiki/Operation_Identifiers
-[rtab]: wiki/Routing_Tables
-[prot]: wiki/Protocol
+[opid]: ./wiki/Operation_Identifiers
+[rtab]: ./wiki/Routing_Tables
+[prot]: ./wiki/Protocol_and_Algorithms
 
 Assertion
 ---------
