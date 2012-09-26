@@ -1,0 +1,4 @@
+- Operation table
+    - fetch by internal opid
+    - fetch by external opid
+- send triggers explore, different ids

@@ -17,10 +17,11 @@ Sections
   - [Overview and main concepts][overview];
   - [The Protocol and the Algorithms][prot];
   - [Source Code][src];
+  - [Compile & Run][run];
   - [Known issues][issues].
 
 [overview]: ./wiki/Overview
 [src]: ./wiki/Source_code
 [prot]: ./wiki/Protocol_and_Algorithms
 [issues]: ./wiki/Known_issues
-
+[run]: ./wiki/Compile_and_Run
