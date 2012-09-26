@@ -11,13 +11,12 @@ longer valid after a while. That's why routes are equipped with a
 _freshness_ flag.
 
   - New routes are marked as _fresh_;
-  - After a time \Tseason they become _seasoned_;
-  - After a time \Tdead they are removed from the _Routing Table_
+  - After a time `T_season` they become _seasoned_;
+  - After a time `T_dead` they are removed from the _Routing Table_
 
 The Protocol
 ============
 
-<!--
 The protocol is pretty simple: all messages are structured according to a
 data type named `herp_msg_t`, which is placed as payload for a `message_t`
 structure:
@@ -54,33 +53,58 @@ type:
 Information in header
 ---------------------
 
-  - `op.type` identifies the type of operation expressed by the message.
-    The operation types can be: `PATH_EXPLORE` (0x01), `PATH_BUILD` (0x02)
-    and `USER_DATA` (0x04);
+The `message_t` data type already has a sender/receiver information which
+is dedicated to single-hop transmissions. The **`from`** and **`to`**
+fields in the header are instead dedicated to the multi-hop transmission:
+the `from` field contains the node-id of the original sender, the `to`
+field contains the node-id of the final destination of the message.
 
-    + A `PATH_EXPLORE` can be sent both in unicast and in multicast. It's
-    originally broadcasted on the network when a node is trying to reach
-    an unknown node (**reach operation**), but it may be also sent in
-    unicast if the sender wants to verify the path to be still valid
-    (**verify operation**)
+The **`op.id`** field corresponds with an [operation identifier][opid]
+which, combined with the `from` field, constitutes a network-wise unique
+identifier for the running transmission.
 
-    \subsection{The algorithm}
+The **`op.type`** field determines the type of message. There can be three
+kind of messages:
 
-    The algorithm for a node \node{A} willing to send a message to a node
-    \node{B} is pretty straightforward:
-    \begin{enumerate}
+  1. Messages with **`op.type == PATH_EXPLORE`**, `from == S` and `to == D`
+     are originally sent when a source node `S` is searching for a
+     destination node `D`.
 
-    \item[1.]   \node{A} searches the \node{B} in a \RTab;
+  2. When the node `D` receives from a node `A` a message having
+     `op.type == PATH_EXPLORE` and `to == D`, it sends back a message
+     having **`op.type == PATH_BUILD`**.
 
-    \item[2a.]  If the \RTab yields a \fresh route the message is
-                directly sent to the \emph{first-hop} of the route;
+  3. Messages with **`op.type == USER_DATA`** carry the user payload along
+     a built route.
 
-    \item[2b.]  If the \RTab yields a \seasoned route, a
-                message is sent to the
-                \emph{first-hop} of the route;
+Message propagation is explained in detail [elsewhere][paths]. In a
+nutshell the network is flooded with `PATH_EXPLORE` messages from the
+source, while `PATH_BUILD` messages are back-propagated from the
+destination to the source.
 
-    \item[2c.]  If the \RTab yields no route, a
+[opid]: wiki/Operation_identifiers
+[paths]: wiki/Finding_paths
 
-    \end{enumerate}
--->
+The whole message
+-----------------
 
+Besides the header, a `herp_msg_t` data type also contains a `data` field,
+which is a union.
+
+The **`path`** part is used when `header.op.type == PATH_EXPLORE` or
+`header.op.type == PATH_BUILD`:
+
+  - **`path.prev`** always contains the id of the node who sent the
+    message (this is redundant, as this information is provided also by
+    the `message_t` system — a [design error][issues], but it can be
+    removed easily);
+
+  - The **path.hop_count** field contains a counter which increments at
+    each and every forwarding of the packet. It's usage is explained
+    [elsewhere][paths].
+
+Finally, the **`user_payload`** field is used as container for the actual
+payload for the `USER_DATA` messages. It makes sense only when
+`header.op.type == USER_DATA`.
+
+[issues]: wiki/Known_issues
