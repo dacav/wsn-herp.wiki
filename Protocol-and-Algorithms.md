@@ -105,12 +105,12 @@ Send operations
 ---------------
 
 The **send** operation is triggered by the upper layers through the
-`AMSend.send()` command: the *HERP* components emulate the default
-transmission system of *TinyOS*.
+`AMSend.send()` command: the *HERP* components has the same API of the
+*TinyOS* transmission system.
 
 As any other operation, the transmission is associated with an **opid**,
-with a corresponding *context structure*: as the payload can be sent
-immediately, the data about the message to be sent are stored in it.
+with the corresponding *context structure*, in which the message to be
+sent and its meta-data are stored until the transmission can be achieved.
 
 At this point the Routing Table is queried for the target node, with
 [three possible outcomes][rtab]:
@@ -121,10 +121,10 @@ At this point the Routing Table is queried for the target node, with
 
     + A new **explore** operation is triggered;
 
-    + The **opid** is subscribed to the delivery queue of the Routing
-      Table for the target address.
+    + The **opid** of the **send** operation is subscribed to the delivery
+      queue of the Routing Table for the target address.
 
-The **explore** operation may fail or succeed, so eventually one of the
+The **explore** operation may fail or succeed. Eventually one of the
 following will happen:
 
   - A new route to the target node will be inserted in the Routing Table;
@@ -140,17 +140,16 @@ Routing Table.
 Explore operations
 ------------------
 
-There can be many cases associated with an **explore** operation:
+There can be many ways in which an **explore** operation could be started:
 
  1. The operation may be triggered by a local **send** operation;
 
- 2. The operation may be triggered by another node *A* trying to reach the
+ 2. The operation may be triggered by another node trying to reach the
     local node;
 
  3. As in *2*, but the local node is not target of the transmission;
 
-For an **explore** operation there can be three relevant events
-(corresponding to three *TinyOS* events):
+For an **explore** operation there can be three relevant events:
 
   - The arrival of a `PATH_EXPLORE` message;
 
@@ -160,27 +159,26 @@ For an **explore** operation there can be three relevant events
 
 Independently on the cases, getting a `PATH_BUILD` message allows the
 insertion of a new route in the Routing Table, and the termination of the
-operation, while the expiration of the timer makes the operation fail.
+operation. In the same way, expiration of the timer makes the operation
+fail.
 
-The reception of a `PATH_EXPLORE` message, instead, entails different
+By contrast, the reception of a `PATH_EXPLORE` message entails different
 behaviors depending on the case.
 
-### Case 1:
+### Case 1 (local send):
 
 As this is a local **send** operation, the current node is the one that
 required the operation, thus `PATH_EXPLORE` messages matching the
 operation are just ignored.
 
-### Case 2:
+### Case 2 (remote send to local node):
 
 As the local node is the target of the transmission, the algorithm sends
-back a `PATH_BUILD` message to the previous hop. The **opid** is assigned,
-but the operation is terminated immediately.
+back a `PATH_BUILD` message to the previous hop. This could happen, and
+usually happens, multiple times for each recipient of a message: once for
+each possible path from the source to the destination.
 
-This could and usually happens multiple times for each recipient of a
-message: once for each possible path from the source to the destination.
-
-### Case 3:
+### Case 3 (remote send to other remote node):
 
 In this case, the very first `PATH_EXPLORE` message received for a certain
 transmission is the trigger for the allocation of a new **opid**, with the
@@ -194,7 +192,7 @@ hops of propagation.
 After this, the node propagates a new `PATH_EXPLORE` having the same
 characteristics as the received one, but an incremented hop-count.
 
-Many other `PATH_EXPLORE` messages can be received because of propagation
+Subsequent `PATH_EXPLORE` messages can be received because of propagation
 by broadcast and because of multiple paths from the source to the local
 node.
 
@@ -205,8 +203,8 @@ node.
     replacement of the back-path, and a re-propagation of another
     (updated) `PATH_EXPLORE` message.
 
-Propagation of `PATH_EXPLORE`
------------------------------
+Propagation of `PATH_EXPLORE` messages
+--------------------------------------
 
 Timers
 ------
