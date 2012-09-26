@@ -1,12 +1,20 @@
 Source code organization
 ========================
 
+The `src` directory contains the source code. It's subdivided in three
+directories (`interfaces`, `headers` and `modules`), which in turn are
+subdivided in two (`utils` and `herp`).
+
+The `utils` directory contain the pieces of software which are not
+strictly related with the protocol, but have been written as necessary
+(since the *TinyOS* system is pretty stingy of data structures).
 
 Utility Scripts
 ===============
 
-The `utils` directory contains some useful script which will be listed in
-this section (more script could be added in future)
+The `utils` directory contains some useful script I wrote for testing
+purposes, while hunting some pestering bugs. They were pretty useful and
+could be used as proof-of-concept, so I kept them.
 
 ### utils/random-topology
 
@@ -25,3 +33,12 @@ The component managing the operation identifiers log what's happening, and
 the testing system puts this output on a file named `opid.log`. The
 `parse-opid` program can be run on this file in order to obtain an
 aggregate view on how the operations are distributed on the system.
+
+### utils/parse-rtab
+
+As for `utils/parse-opid`, this script records the history of the system
+for each line of the `rtab.log` file, rebuilding the content of all
+routing tables of the required nodes.
+
+Besides allowing to see how the routing tables evolve in time, this useful
+script runs assertion-based checks on the structure of the tables.

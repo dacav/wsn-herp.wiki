@@ -1,5 +1,13 @@
-Compilation
-===========
+Compilation and Execution
+=========================
+
+As the software runs on *Tossim*, the execution can be triggered by
+running a native executable named `test`.
+
+The `test` program is written in *C++0x*, and can be compiled simply by
+running `make` with no arguments. It carries as dependency the compilation
+of the part simulated by *Tossim*, which corresponds to a makefile which
+is called recursively.
 
 Dumping
 -------
@@ -29,13 +37,15 @@ structures and operations:
 [rtab]: ./Routing-Tables
 [prot]: ./Protocol-and-Algorithms
 
-Assertion
----------
+Assertions
+----------
 
 As I like robust programming techniques, the software is full of
-assertions and self-testing structures. The definition of the `NDEBUG`
-macro (`CFLAGS=-DNDEBUG make`) disables all checking structures besides
-(of course) assertions.
+assertions and self-testing structures. I spent blood on this, but it
+works smoothly for hours.
+
+The definition of the `NDEBUG` macro (`CFLAGS=-DNDEBUG make`) disables all
+checking structures besides (of course) assertions.
 
 Execution
 =========
@@ -59,5 +69,6 @@ to _y_ and from _y_ to _x_ with a link gain of _-40 dB_.
     3 4
 
 Topologies can be generated randomly through the `utils/random-topology`
-script (see Utility Scripts section).
+script (see [Source Code][src]).
 
+[src]: ./Source-code
