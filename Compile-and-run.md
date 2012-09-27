@@ -16,13 +16,22 @@ The test shipped with the project consists in a random utilization of the
 transmission system: there's a fixed number *N* of nodes distributed in a
 certain topology; nodes have incremental node-ids (from *0* to *N-1*).
 
-At startup each node waits a random time and selects a *random* identifier
-as recipient for a `PING` message. When a node receives a `PING` message
-replies with a `PONG` message  to the sender.
+  - At startup each node waits a random time and selects a *random*
+    identifier as recipient for a `PING` message;
 
-Each time a node sends a `PING` message, a `Budget` variable gets
-decremented: only node with `Budget > 0` can send new `PING` messages,
-while nodes with `Budget == 0` can only answer with `PONG` messages.
+  - After sending a `PING` message, each node starts another random
+    time waiting followed by another send;
+
+  - When a node receives a `PING` message replies with a `PONG` message
+    to the sender;
+
+  - Each time a node sends a `PING` message, a `Budget` variable gets
+    decremented: only node with `Budget > 0` can send new `PING` messages,
+    while nodes with `Budget == 0` can only answer with `PONG` messages;
+
+  - Finally, each node outputs statistics on the number of sent, received
+    and answered messages on an output channel. That output channel is
+    recorded on a file named `stats.log`.
 
 As each node must know in advance the number *N* of nodes and the maximum
 value for *Budget*, those values are defined in two constants, which are
