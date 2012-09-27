@@ -23,6 +23,16 @@ topologies can be generated both in a way suited for the main application
 testing programs and in a dot-compliant way (so topology maps can be
 pictured.
 
+#### Example:
+Generation of a random network of 10 nodes; each node can communicate with
+another one with probability 0.4:
+
+    utils/random-topology 10 0.4 > src/topology
+
+*Graphviz*-based view of the generated topology:
+
+    (echo 'graph {'; cat topology | sed -re 's/ / -- /g'; echo '}') | dot -Tpdf -o topology.pdf
+
 ### utils/parse-opid
 
 During the run, each simulated node uses a certain number of operation
