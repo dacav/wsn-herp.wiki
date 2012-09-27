@@ -9,6 +9,31 @@ running `make` with no arguments. It carries as dependency the compilation
 of the part simulated by *Tossim*, which corresponds to a makefile which
 is called recursively.
 
+Testing program parameters
+--------------------------
+
+The test shipped with the project consists in a random utilization of the
+transmission system: there's a fixed number *N* of nodes distributed in a
+certain topology; nodes have incremental node-ids (from *0* to *N-1*).
+
+At startup each node waits a random time and selects a *random* identifier
+as recipient for a `PING` message. When a node receives a `PING` message
+replies with a `PONG` message  to the sender.
+
+Each time a node sends a `PING` message, a `Budget` variable gets
+decremented: only node with `Budget > 0` can send new `PING` messages,
+while nodes with `Budget == 0` can only answer with `PONG` messages.
+
+As each node must know in advance the number *N* of nodes and the maximum
+value for *Budget*, those values are defined in two constants, which are
+`N_NODES` and `BUDGET` respectively. By default both values are set to 10,
+but can be re-defined at compile time:
+
+    CFLAGS='-DN_NODES=20 -DBUDGET=5' make
+
+The definition of the `N_NODES` constant is necessary unless the provided
+topology (see the **Execution** section) has exactly 10 nodes.
+
 Dumping
 -------
 
