@@ -50,7 +50,9 @@ checking structures besides (of course) assertions.
 Execution
 =========
 
-In order to run, the program needs a node topology.
+In order to run, the program needs a topology file as first parameter:
+
+    ./test topology
 
 The topology representation is simply a file in which each row contains
 two node identifiers _x_ and _y_. The program will create a link from _x_
